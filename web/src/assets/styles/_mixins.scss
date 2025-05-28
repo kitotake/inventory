@@ -1,0 +1,176 @@
+// ==============================================
+// MIXINS RÉUTILISABLES
+// ==============================================
+
+// -------------------- RESPONSIVE --------------------
+@mixin tablet {
+    @media (max-width: $breakpoint-tablet) {
+      @content;
+    }
+  }
+  
+  @mixin mobile {
+    @media (max-width: $breakpoint-mobile) {
+      @content;
+    }
+  }
+  
+  @mixin small {
+    @media (max-width: $breakpoint-small) {
+      @content;
+    }
+  }
+  
+  // -------------------- ANIMATIONS --------------------
+  @mixin fade-in($duration: $transition-slow, $delay: 0s) {
+    animation: fadeIn $duration ease-out $delay both;
+  }
+  
+  @mixin slide-in($duration: $transition-normal, $delay: 0s) {
+    animation: slideIn $duration ease-out $delay both;
+  }
+  
+  @mixin pulse($duration: 2s) {
+    animation: pulse $duration infinite;
+  }
+  
+  // -------------------- EFFETS VISUELS --------------------
+  @mixin glow($color, $intensity: 0.3) {
+    box-shadow: 0 0 10px rgba($color, $intensity);
+  }
+  
+  @mixin text-glow($color: $glow-green, $intensity: 0.5) {
+    text-shadow: 0 0 20px rgba($color, $intensity);
+  }
+  
+  @mixin gradient-text($color1: $glow-green, $color2: #00aa00) {
+    background: linear-gradient(45deg, $color1, $color2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  // -------------------- ÉTATS DE DRAG & DROP --------------------
+  @mixin dragging-state {
+    opacity: $opacity-dragging;
+    transform: rotate(5deg);
+    z-index: $z-dragging;
+  }
+  
+  @mixin drop-target {
+    border: 2px dashed $border-active !important;
+    background-color: $drop-target-bg !important;
+  }
+  
+  @mixin drag-over {
+    border-color: $border-active !important;
+    background-color: $drag-over-bg !important;
+  }
+  
+  // -------------------- EFFETS DE HOVER --------------------
+  @mixin hover-scale($scale: 1.02) {
+    &:hover {
+      transform: scale($scale);
+    }
+  }
+  
+  @mixin hover-glow($color: $glow-green) {
+    &:hover {
+      background-color: $hover-item-bg !important;
+      box-shadow: $shadow-hover;
+    }
+  }
+  
+  // -------------------- TOOLTIP --------------------
+  @mixin tooltip {
+    &[title]:hover {
+      &::after {
+        content: attr(title);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.9);
+        color: $text-primary;
+        padding: $spacing-xs $spacing-sm;
+        border-radius: $border-radius;
+        font-size: $font-size-small;
+        white-space: nowrap;
+        z-index: $z-tooltip;
+        border: 1px solid $accent-bg;
+      }
+  
+      &::before {
+        content: '';
+        position: absolute;
+        bottom: 95%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid rgba(0, 0, 0, 0.9);
+        z-index: $z-tooltip + 1;
+      }
+    }
+  }
+  
+  // -------------------- OVERLAY BRILLANT --------------------
+  @mixin glossy-overlay {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, $opacity-hover-overlay) 50%, transparent 70%);
+      opacity: 0;
+      transition: opacity $transition-normal;
+      pointer-events: none;
+      border-radius: $border-radius;
+    }
+  
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  
+  // -------------------- SCROLLBAR PERSONNALISÉE --------------------
+  @mixin custom-scrollbar {
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+  
+    &::-webkit-scrollbar-track {
+      background: $secondary-bg;
+      border-radius: $border-radius;
+    }
+  
+    &::-webkit-scrollbar-thumb {
+      background: $accent-bg;
+      border-radius: $border-radius;
+  
+      &:hover {
+        background: $border-hover;
+      }
+    }
+  }
+  
+  // -------------------- GRILLE RESPONSIVE --------------------
+  @mixin inventory-grid($columns, $slot-size, $gap) {
+    grid-template-columns: repeat($columns, $slot-size);
+    gap: $gap;
+  }
+  
+  @mixin inventory-slot($slot-size, $item-size, $font-size: $font-size-base) {
+    width: $slot-size;
+    height: $slot-size;
+    
+    .item-image {
+      width: $item-size;
+      height: $item-size;
+      font-size: $font-size;
+    }
+  }

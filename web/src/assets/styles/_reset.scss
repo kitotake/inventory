@@ -1,0 +1,43 @@
+// ==============================================
+// RESET CSS DE BASE
+// ==============================================
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    height: 100%;
+    font-family: $font-primary;
+    background-color: $primary-bg;
+    color: $text-primary;
+    overflow-x: hidden;
+  }
+  
+  #root {
+    height: 100%;
+    min-height: 100vh;
+    background-image: url('https://i.imgur.com/3pzRj9n.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  
+  // Scrollbar globale
+  ::-webkit-scrollbar {
+    @include custom-scrollbar;
+  }
+  
+  // Sélection de texte désactivée pour l'inventaire
+  .inventory-container * {
+    user-select: none;
+  }
+  
+  // Titres avec effet lumineux
+  h1 {
+    @include text-glow;
+    @include gradient-text;
+  }

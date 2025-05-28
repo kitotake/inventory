@@ -1,0 +1,45 @@
+// ==============================================
+// COMPOSANT: SLOT D'INVENTAIRE
+// ==============================================
+
+.inventory-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid $border-default;
+    border-radius: $border-radius;
+    transition: all $transition-fast;
+    @include slide-in;
+    @include glossy-overlay;
+    @include hover-scale;
+    
+    // Dimensions par défaut (desktop)
+    @include inventory-slot($slot-size-desktop, $item-size-desktop, 24px);
+    
+    // Responsive
+    @include tablet {
+      @include inventory-slot($slot-size-tablet, $item-size-tablet, 20px);
+    }
+    
+    @include mobile {
+      @include inventory-slot($slot-size-mobile, $item-size-mobile, 18px);
+    }
+    
+    @include small {
+      @include inventory-slot($slot-size-small, $item-size-small, 16px);
+    }
+    
+    // États de hover
+    &:hover {
+      border-color: $border-hover !important;
+    }
+    
+    // Animation échelonnée pour effet de cascade
+    @for $i from 1 through 20 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{($i - 1) * 20}ms;
+      }
+    }
+  }

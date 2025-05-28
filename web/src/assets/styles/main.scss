@@ -1,0 +1,18 @@
+// ==============================================
+// FICHIER PRINCIPAL SCSS
+// ==============================================
+// Importé dans main.tsx de votre application React
+
+// 1. Variables et configuration
+@import 'variables';
+@import 'mixins';
+
+// 2. Reset et base
+@import 'reset';
+
+// 3. Styles globaux de l'inventaire
+@import 'inventory';
+
+// 4. Composants spécifiques
+@import 'components/inventory-slot';
+@import 'components/inventory-grid';

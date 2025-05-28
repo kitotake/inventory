@@ -1,0 +1,104 @@
+// ==============================================
+// COMPOSANT: GRILLE D'INVENTAIRE
+// ==============================================
+
+.inventory-container {
+    padding: $spacing-lg;
+    
+    @include mobile {
+      padding: $spacing-md;
+    }
+    
+    @include small {
+      padding: $spacing-sm;
+    }
+  }
+  
+  .inventory-header {
+    margin-bottom: $spacing-lg;
+    text-align: center;
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: $spacing-md;
+      
+      @include mobile {
+        font-size: 2rem;
+      }
+      
+      @include small {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .inventory-stats {
+      display: flex;
+      justify-content: center;
+      gap: $spacing-lg;
+      font-size: $font-size-small;
+      color: $text-secondary;
+      
+      @include mobile {
+        flex-direction: column;
+        gap: $spacing-sm;
+        align-items: center;
+      }
+      
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        
+        .stat-value {
+          color: $glow-green;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+  
+  .inventory-footer {
+    margin-top: $spacing-lg;
+    text-align: center;
+    
+    .inventory-actions {
+      display: flex;
+      justify-content: center;
+      gap: $spacing-md;
+      
+      @include mobile {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      button {
+        padding: $spacing-sm $spacing-md;
+        background: linear-gradient(45deg, $accent-bg, #777);
+        border: 1px solid $border-hover;
+        border-radius: $border-radius;
+        color: $text-primary;
+        font-family: $font-primary;
+        cursor: pointer;
+        transition: all $transition-fast;
+        
+        &:hover {
+          background: linear-gradient(45deg, #777, $accent-bg);
+          @include glow($glow-green, 0.2);
+        }
+        
+        &:active {
+          transform: scale(0.95);
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          
+          &:hover {
+            background: linear-gradient(45deg, $accent-bg, #777);
+            box-shadow: none;
+          }
+        }
+      }
+    }
+  }

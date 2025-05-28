@@ -1,0 +1,92 @@
+// ==============================================
+// VARIABLES GLOBALES
+// ==============================================
+
+// -------------------- COULEURS --------------------
+$primary-bg: #111;
+$secondary-bg: #222;
+$accent-bg: #555;
+
+$text-primary: #fff;
+$text-secondary: #ccc;
+
+$border-default: #333;
+$border-hover: #777;
+$border-active: #00ff00;
+
+$glow-green: #00ff00;
+$glow-red: #ff0000;
+$glow-blue: #0096ff;
+
+$shadow-text: rgba(0, 0, 0, 0.8);
+$shadow-glow: rgba(0, 255, 0, 0.5);
+
+// Couleurs d'état
+$drag-over-bg: #2a4a2a;
+$drop-target-bg: rgba(0, 255, 0, 0.1);
+$hover-item-bg: #555;
+
+// -------------------- TYPOGRAPHIE --------------------
+$font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-mono: 'Courier New', monospace;
+
+$font-size-base: 16px;
+$font-size-small: 12px;
+$font-size-tiny: 8px;
+$font-size-micro: 6px;
+
+// -------------------- ESPACEMENTS --------------------
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 20px;
+$spacing-xl: 40px;
+
+// -------------------- DIMENSIONS --------------------
+// Inventaire desktop
+$slot-size-desktop: 80px;
+$item-size-desktop: 50px;
+$grid-gap-desktop: 12px;
+$grid-columns-desktop: 10;
+
+// Inventaire tablet
+$slot-size-tablet: 70px;
+$item-size-tablet: 40px;
+$grid-gap-tablet: 10px;
+$grid-columns-tablet: 8;
+
+// Inventaire mobile
+$slot-size-mobile: 60px;
+$item-size-mobile: 35px;
+$grid-gap-mobile: 8px;
+$grid-columns-mobile: 6;
+
+// Inventaire petit mobile
+$slot-size-small: 50px;
+$item-size-small: 30px;
+$grid-gap-small: 6px;
+$grid-columns-small: 5;
+
+// -------------------- BREAKPOINTS --------------------
+$breakpoint-tablet: 1024px;
+$breakpoint-mobile: 768px;
+$breakpoint-small: 480px;
+
+// -------------------- EFFETS --------------------
+$border-radius: 4px;
+$transition-fast: 0.2s ease-in-out;
+$transition-normal: 0.3s ease-out;
+$transition-slow: 0.5s ease-out;
+
+$shadow-hover: 0 2px 8px rgba(0, 255, 0, 0.2);
+$shadow-glow-red: 0 0 10px rgba(255, 0, 0, 0.3);
+$shadow-glow-green: 0 0 10px rgba(0, 255, 0, 0.3);
+$shadow-glow-blue: 0 0 10px rgba(0, 150, 255, 0.3);
+
+// -------------------- Z-INDEX --------------------
+$z-dragging: 1000;
+$z-tooltip: 1001;
+
+// -------------------- OPACITÉS --------------------
+$opacity-dragging: 0.5;
+$opacity-hover-overlay: 0.05;   
