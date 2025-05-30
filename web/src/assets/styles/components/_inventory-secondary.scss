@@ -1,0 +1,15 @@
+.inventory-grid-secondary {
+    display: grid;
+    @include inventory-grid($grid-columns-mobile, $slot-size-mobile, $grid-gap-mobile);
+    max-height: 60vh;
+    overflow-y: auto;
+    @include custom-scrollbar;
+    
+    .inventory-slot {
+      border-color: $border-color-secondary;
+      
+      &:hover {
+        border-color: lighten($border-color-secondary, 20%);
+      }
+    }
+  }

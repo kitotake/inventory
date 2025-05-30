@@ -1,5 +1,5 @@
 // ==============================================
-// VARIABLES GLOBALES
+// VARIABLES GLOBALES - VERSION CORRIGÉE
 // ==============================================
 
 // -------------------- COULEURS --------------------
@@ -89,4 +89,19 @@ $z-tooltip: 1001;
 
 // -------------------- OPACITÉS --------------------
 $opacity-dragging: 0.5;
-$opacity-hover-overlay: 0.05;   
+$opacity-hover-overlay: 0.05;
+
+// -------------------- VARIABLES CSS CUSTOM (OPTIONNEL) --------------------
+// Décommentez si vous voulez utiliser les custom properties CSS
+/*
+:root {
+  --primary-bg: #{$primary-bg};
+  --accent-color: #{$glow-green};
+  --border-active: #{$border-active};
+}
+
+[data-theme="purple"] {
+  --accent-color: #aa00ff;
+  --border-active: #aa00ff;
+}
+*/

@@ -1,6 +1,9 @@
 // ==============================================
-// COMPOSANT: SLOT D'INVENTAIRE
+// COMPOSANT: SLOT D'INVENTAIRE - VERSION MODERNE
 // ==============================================
+
+@use '../variables' as *;
+@use '../mixins' as *;
 
 .inventory-slot {
     position: relative;

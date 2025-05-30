@@ -1,6 +1,9 @@
 // ==============================================
-// COMPOSANT: GRILLE D'INVENTAIRE
+// COMPOSANT: GRILLE D'INVENTAIRE - VERSION MODERNE
 // ==============================================
+
+@use '../variables' as *;
+@use '../mixins' as *;
 
 .inventory-container {
     padding: $spacing-lg;

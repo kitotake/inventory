@@ -1,6 +1,9 @@
 // ==============================================
-// RESET CSS DE BASE
+// RESET CSS DE BASE - VERSION MODERNE  
 // ==============================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
 
 * {
     margin: 0;

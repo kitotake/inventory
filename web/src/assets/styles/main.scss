@@ -1,18 +1,23 @@
 // ==============================================
-// FICHIER PRINCIPAL SCSS
+// FICHIER PRINCIPAL SCSS - VERSION MODERNE
 // ==============================================
-// Importé dans main.tsx de votre application React
+// Utilise @use au lieu de @import (recommandé par Sass)
 
 // 1. Variables et configuration
-@import 'variables';
-@import 'mixins';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // 2. Reset et base
-@import 'reset';
+@use 'reset';
 
 // 3. Styles globaux de l'inventaire
-@import 'inventory';
+@use 'inventory';
 
-// 4. Composants spécifiques
-@import 'components/inventory-slot';
-@import 'components/inventory-grid';
+// 4. Composants existants
+@use 'components/inventory-slot';
+@use 'components/inventory-grid';
+
+// 5. Composants optionnels (décommentez si vous les créez)
+// @use 'components/inventory-secondary';
+// @use 'components/tooltip';
+// @use 'components/player-inventory';

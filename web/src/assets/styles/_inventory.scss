@@ -1,6 +1,9 @@
 // ==============================================
-// STYLES GLOBAUX DE L'INVENTAIRE
+// STYLES GLOBAUX DE L'INVENTAIRE - VERSION MODERNE
 // ==============================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
 
 // -------------------- KEYFRAMES --------------------
 @keyframes fadeIn {
