@@ -1,55 +1,74 @@
-import React from 'react';
-import { Item } from '../types/Item';
+import React, { useState, useEffect } from 'react';
+import { Item, InventoryType } from '../types/Item';
+import { getItemImageUrl, getItemIcon, getItemMetadata, getItemImageWithFallback } from '../data/itemMetadata';
 
 interface InventorySlotProps {
   item: Item | null;
   index: number;
   onDrop: (from: number, to: number) => void;
+  onDragStart?: (index: number) => void;
+  onDragEnd?: () => void;
+  onClick?: (item: Item | null) => void;
+  onMouseEnter?: (item: Item, event: React.MouseEvent) => void;
+  onMouseLeave?: () => void;
   dragIndex: number | null;
   setDragIndex: (index: number | null) => void;
+  inventoryType: InventoryType;
+  disabled?: boolean;
 }
 
-const getItemIcon = (iconName: string) => {
-  const iconMap: { [key: string]: string } = {
-    'sandwich.png': '🥪',
-    'water.png': '💧',
-    'phone.png': '📱',
-    'keys.png': '🔑',
-    'dirty_money.png': '💵',
-    'bandage.png': '🩹',
-    'lockpick.png': '🔧',
-    'cannabis.png': '🌿',
-    'gun.png': '🔫',
-    'ammo.png': '🔵',
-    'id_card.png': '🆔',
-    'radio.png': '📻',
-    'handcuffs.png': '⛓️',
-    'coca.png': '❄️',
-    'fuel.png': '⛽'
-  };
-  return iconMap[iconName] || '📦';
-};
-
-export const InventorySlot: React.FC<InventorySlotProps> = ({ 
-  item, 
-  index, 
-  onDrop, 
-  dragIndex, 
-  setDragIndex 
+export const InventorySlot: React.FC<InventorySlotProps> = ({
+  item,
+  index,
+  onDrop,
+  onDragStart,
+  onDragEnd,
+  onClick,
+  onMouseEnter,
+  onMouseLeave,
+  dragIndex,
+  setDragIndex,
+  inventoryType,
+  disabled = false
 }) => {
-  const handleDragStart = () => {
+  const [imageUrl, setImageUrl] = useState('');
+  const [useEmoji, setUseEmoji] = useState(true);
+
+  useEffect(() => {
     if (item) {
+      // Essayer de charger l'image réelle
+      getItemImageWithFallback(item.itemId).then(url => {
+        if (url) {
+          setImageUrl(url);
+          setUseEmoji(false);
+        } else {
+          setUseEmoji(true);
+        }
+      });
+    }
+  }, [item]);
+
+  const handleDragStart = (e: React.DragEvent) => {
+    if (item && !disabled) {
       setDragIndex(index);
+      onDragStart?.(index);
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', JSON.stringify({
+        sourceIndex: index,
+        sourceInventory: inventoryType,
+        item: item
+      }));
     }
   };
 
   const handleDragEnd = () => {
     setDragIndex(null);
+    onDragEnd?.();
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    if (dragIndex !== null && dragIndex !== index) {
+    if (dragIndex !== null && dragIndex !== index && !disabled) {
       onDrop(dragIndex, index);
     }
     setDragIndex(null);
@@ -57,96 +76,121 @@ export const InventorySlot: React.FC<InventorySlotProps> = ({
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
   };
+
+  const handleClick = () => {
+    if (!disabled) {
+      onClick?.(item);
+    }
+  };
+
+  const handleMouseEnter = (e: React.MouseEvent) => {
+    if (item && onMouseEnter) {
+      onMouseEnter(item, e);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (onMouseLeave) {
+      onMouseLeave();
+    }
+  };
+
+  const metadata = item ? getItemMetadata(item.itemId) : null;
+  const icon = item ? getItemIcon(item.itemId) : null;
+
+  const isDragging = dragIndex === index;
+  const isDropTarget = dragIndex !== null && dragIndex !== index;
 
   return (
     <div
-      className="inventory-slot"
-      onDragOver={handleDragOver}
+      className={`
+        inventory-slot
+        ${item ? 'has-item' : 'empty'}
+        ${isDragging ? 'dragging' : ''}
+        ${isDropTarget ? 'drop-target' : ''}
+        ${disabled ? 'disabled' : ''}
+        ${inventoryType}
+      `}
+      draggable={item && !disabled}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
       onDrop={handleDrop}
-      style={{
-        width: '80px',
-        height: '80px',
-        border: dragIndex === index ? '2px solid #00ff00' : '1px solid #555',
-        backgroundColor: dragIndex !== null && dragIndex !== index ? '#333' : '#222',
-        borderRadius: '4px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        cursor: 'pointer',
-        transition: 'all 0.2s ease'
-      }}
+      onDragOver={handleDragOver}
+      onClick={handleClick}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      data-slot-index={index}
+      data-inventory-type={inventoryType}
     >
       {item && (
-        <div className="item-container" style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: '100%',
-          width: '100%',
-          padding: '4px'
-        }}>
-          {/* Quantité en haut à droite */}
-          <div className="item-quantity" style={{
-            position: 'absolute',
-            top: '2px',
-            right: '4px',
-            fontSize: '10px',
-            color: '#fff',
-            fontWeight: 'bold',
-            backgroundColor: 'rgba(0, 0, 0, 0.7)',
-            padding: '1px 4px',
-            borderRadius: '3px',
-            border: '1px solid #333',
-            zIndex: 10
-          }}>
-            {item.quantity}
+        <div className="item-content">
+          {/* Image ou icône de l'item */}
+          <div className="item-icon">
+            {!useEmoji && imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={metadata?.name || item.itemId}
+                className="item-image"
+                onError={() => setUseEmoji(true)}
+              />
+            ) : (
+              <span className="item-emoji">
+                {icon || '📦'}
+              </span>
+            )}
           </div>
-          
-          <div
-            className="item-image"
-            draggable
-            onDragStart={handleDragStart}
-            onDragEnd={handleDragEnd}
-         
-            style={{
-              width: '48px',
-              height: '48px',
-              backgroundColor: '#444',
-              borderRadius: '4px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '24px',
-              cursor: 'grab',
-              transition: 'background-color 0.2s ease',
-              marginTop: '8px'
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#555'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#444'}
-          >
-            {getItemIcon(item.icon)}
-          </div>
-          
-          {/* Nom de l'objet en bas */}
-          <span className="item-name" style={{
-            fontSize: '9px',
-            color: '#fff',
-            textAlign: 'center',
-            fontWeight: 'bold',
-            textShadow: '1px 1px 2px rgba(0, 0, 0, 0.8)',
-            lineHeight: '1.1',
-            maxWidth: '100%',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-            marginBottom: '2px'
-          }}>
-            {item.name}
-          </span>
+
+          {/* Quantité si applicable */}
+          {item.quantity && item.quantity > 1 && (
+            <div className="item-quantity">
+              {item.quantity}
+            </div>
+          )}
+
+          {/* Durabilité si applicable */}
+          {item.durability !== undefined && (
+            <div className="item-durability">
+              <div 
+                className="durability-bar"
+                style={{
+                  width: `${(item.durability / (item.maxDurability || 100)) * 100}%`
+                }}
+              />
+            </div>
+          )}
+
+          {/* Qualité/Rareté si applicable */}
+          {metadata?.rarity && (
+            <div className={`item-rarity rarity-${metadata.rarity.toLowerCase()}`}>
+              <div className="rarity-indicator" />
+            </div>
+          )}
+
+          {/* Enchantements si applicable */}
+          {item.enchantments && item.enchantments.length > 0 && (
+            <div className="item-enchanted">
+              ✨
+            </div>
+          )}
         </div>
+      )}
+
+      {/* Indicateur de slot vide */}
+      {!item && (
+        <div className="empty-slot-indicator">
+          <div className="slot-border" />
+        </div>
+      )}
+
+      {/* Overlay pour les états de drag & drop */}
+      {isDragging && (
+        <div className="drag-overlay" />
+      )}
+
+      {isDropTarget && (
+        <div className="drop-overlay" />
       )}
     </div>
   );

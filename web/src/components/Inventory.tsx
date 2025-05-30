@@ -1,71 +1,119 @@
 import React, { useEffect, useState } from 'react';
 import { InventorySlot } from './InventorySlot';
 import { Item } from '../types/Item';
+import { useInventory } from '../context/InventoryContext';
+import './../assets/styles/_inventory.scss';
 
 export const Inventory: React.FC = () => {
-  const [items, setItems] = useState<(Item | null)[]>(Array(80).fill(null));
+  const { state, dispatch } = useInventory();
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    const fakeItems = Array(80).fill(null);
+    // Initialiser avec des données de test (45 slots = 5x9)
+    const fakeItems = Array(45).fill(null);
     
-    fakeItems[0] = { id: 1, name: 'Sandwich', icon: 'sandwich.png', quantity: 3 };
-    fakeItems[2] = { id: 2, name: 'Eau', icon: 'water.png', quantity: 2 };
-    fakeItems[7] = { id: 3, name: 'Téléphone', icon: 'phone.png', quantity: 1 };
-    fakeItems[12] = { id: 4, name: 'Clés de voiture', icon: 'keys.png', quantity: 1 };
-    fakeItems[18] = { id: 5, name: 'Argent sale', icon: 'dirty_money.png', quantity: 1250 };
-    fakeItems[11] = { id: 6, name: 'Bandage', icon: 'bandage.png', quantity: 5 };
-    fakeItems[1] = { id: 7, name: 'Lockpick', icon: 'lockpick.png', quantity: 3 };
-    fakeItems[3] = { id: 8, name: 'Cannabis', icon: 'cannabis.png', quantity: 10 };
-    fakeItems[4] = { id: 9, name: 'Pistolet', icon: 'gun.png', quantity: 1 };
-    fakeItems[5] = { id: 10, name: 'Munitions', icon: 'ammo.png', quantity: 50 };
-    fakeItems[26] = { id: 11, name: 'Carte ID', icon: 'id_card.png', quantity: 1 };
-    fakeItems[21] = { id: 12, name: 'Radio', icon: 'radio.png', quantity: 1 };
-    fakeItems[8] = { id: 13, name: 'Menottes', icon: 'handcuffs.png', quantity: 2 };
-    fakeItems[9] = { id: 14, name: 'Coca', icon: 'coca.png', quantity: 1 };
-    fakeItems[22] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[23] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[24] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[25] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[26] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[27] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[28] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[29] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[30] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[31] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    fakeItems[32] = { id: 15, name: 'Essence', icon: 'fuel.png', quantity: 3 };
-    setItems(fakeItems);
-  }, []);
+    // Items avec nouveaux IDs basés sur les métadonnées
+    fakeItems[0] = { id: 1, itemId: 'sandwich', quantity: 3 };
+    fakeItems[2] = { id: 2, itemId: 'water', quantity: 2 };
+    fakeItems[7] = { id: 3, itemId: 'phone', quantity: 1 };
+    fakeItems[12] = { id: 4, itemId: 'keys', quantity: 1 };
+    fakeItems[18] = { id: 5, itemId: 'dirty_money', quantity: 1250 };
+    fakeItems[11] = { id: 6, itemId: 'bandage', quantity: 5 };
+    fakeItems[1] = { id: 7, itemId: 'lockpick', quantity: 3 };
+    fakeItems[3] = { id: 8, itemId: 'cannabis', quantity: 10 };
+    fakeItems[4] = { id: 9, itemId: 'gun', quantity: 1 };
+    fakeItems[5] = { id: 10, itemId: 'ammo', quantity: 50 };
+    fakeItems[26] = { id: 11, itemId: 'phone', quantity: 1 };
+    fakeItems[21] = { id: 12, itemId: 'bandage', quantity: 1 };
+    fakeItems[8] = { id: 13, itemId: 'lockpick', quantity: 2 };
+    fakeItems[9] = { id: 14, itemId: 'water', quantity: 1 };
+    
+    // Remplir plusieurs slots avec de l'essence
+    for (let i = 22; i <= 32; i++) {
+      fakeItems[i] = { id: 15, itemId: 'fuel', quantity: 3 };
+    }
 
-  const moveItem = (from: number, to: number) => {
-    setItems(prevItems => {
-      const newItems = [...prevItems];
-      [newItems[to], newItems[from]] = [newItems[from], newItems[to]];
-      return newItems;
+    // Simuler la mise à jour des slots dans le contexte
+    dispatch({
+      type: 'INITIALIZE_INVENTORY',
+      inventory: 'main',
+      items: fakeItems
+    });
+  }, [dispatch]);
+
+  const handleDrop = (from: number, to: number) => {
+    dispatch({
+      type: 'MOVE_ITEM',
+      from: { inventory: 'main', index: from },
+      to: { inventory: 'main', index: to }
     });
   };
 
+  const handleDragStart = (index: number) => {
+    if (state.mainInventory[index]?.item) {
+      setDragIndex(index);
+      dispatch({
+        type: 'START_DRAG',
+        context: {
+          sourceInventory: 'main',
+          sourceIndex: index,
+          item: state.mainInventory[index].item!
+        }
+      });
+    }
+  };
+
+  const handleDragEnd = () => {
+    setDragIndex(null);
+    dispatch({ type: 'END_DRAG' });
+  };
+
+  const handleItemClick = (item: Item | null) => {
+    dispatch({ type: 'SELECT_ITEM', item });
+  };
+
+  const handleMouseEnter = (item: Item, event: React.MouseEvent) => {
+    if (item) {
+      dispatch({
+        type: 'SHOW_TOOLTIP',
+        item,
+        x: event.clientX,
+        y: event.clientY
+      });
+    }
+  };
+
+  const handleMouseLeave = () => {
+    dispatch({ type: 'HIDE_TOOLTIP' });
+  };
+
   return (
-    <div className="inventory-grid" style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(10, 80px)',
-      gap: '12px',
-      maxHeight: '70vh',
-      overflowY: 'auto',
-      padding: '10px',
-        
-     
-    }}>
-      {items.map((item, index) => (
-        <InventorySlot 
-          key={index} 
-          item={item} 
-          index={index} 
-          onDrop={moveItem}
-          dragIndex={dragIndex}
-          setDragIndex={setDragIndex}
-        />
-      ))}
+    <div className="inventory-container">
+      <div className="inventory-header">
+        <h3>Inventaire Principal</h3>
+        <div className="inventory-info">
+          <span>Poids: {state.mainInventory.filter(slot => slot.item !== null).length}/45</span>
+        </div>
+      </div>
+      
+      <div className="inventory-grid">
+        {state.mainInventory.map((slot, index) => (
+          <InventorySlot 
+            key={index} 
+            item={slot.item} 
+            index={index} 
+            onDrop={handleDrop}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+            onClick={handleItemClick}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            dragIndex={dragIndex}
+            setDragIndex={setDragIndex}
+            inventoryType="main"
+          />
+        ))}
+      </div>
     </div>
   );
 };
