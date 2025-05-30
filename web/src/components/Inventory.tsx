@@ -3,11 +3,11 @@ import { InventorySlot } from './InventorySlot';
 import { Item } from '../types/Item';
 
 export const Inventory: React.FC = () => {
-  const [items, setItems] = useState<(Item | null)[]>(Array(25).fill(null));
+  const [items, setItems] = useState<(Item | null)[]>(Array(80).fill(null));
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    const fakeItems = Array(75).fill(null);
+    const fakeItems = Array(80).fill(null);
     
     fakeItems[0] = { id: 1, name: 'Sandwich', icon: 'sandwich.png', quantity: 3 };
     fakeItems[2] = { id: 2, name: 'Eau', icon: 'water.png', quantity: 2 };

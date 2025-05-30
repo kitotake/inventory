@@ -7,15 +7,15 @@ interface PlayerSlot extends Item {
 }
 
 export const PlayerInventory: React.FC = () => {
-  const [leftSlots, setLeftSlots] = useState<(PlayerSlot | null)[]>(Array(5).fill(null));
-  const [rightSlots, setRightSlots] = useState<(PlayerSlot | null)[]>(Array(5).fill(null));
+  const [leftSlots, setLeftSlots] = useState<(PlayerSlot | null)[]>(Array(9).fill(null));
+  const [rightSlots, setRightSlots] = useState<(PlayerSlot | null)[]>(Array(9).fill(null));
   const [selectedItem, setSelectedItem] = useState<PlayerSlot | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
 
   useEffect(() => {
     // Items d'équipement par défaut
-    const defaultLeftItems = Array(5).fill(null);
-    const defaultRightItems = Array(5).fill(null);
+    const defaultLeftItems = Array(9).fill(null);
+    const defaultRightItems = Array(9).fill(null);
     
     defaultLeftItems[0] = { id: 101, name: 'Casque', icon: 'helmet.png', quantity: 1, slotType: 'left' as 'left' };
     defaultLeftItems[2] = { id: 102, name: 'Gilet pare-balles', icon: 'vest.png', quantity: 1, slotType: 'left' as 'left' };
