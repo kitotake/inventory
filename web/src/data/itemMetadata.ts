@@ -181,7 +181,7 @@ export const getItemImageUrl = (itemId: string): string => {
   
   // Priorité 2: image (nom de fichier local)
   if (metadata?.image) {
-    return `/assets/items/${metadata.image}`;
+    return `../images/${metadata.image}`;
   }
   
   // Fallback: image par défaut

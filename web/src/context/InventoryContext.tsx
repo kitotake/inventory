@@ -27,7 +27,8 @@ type InventoryAction =
   | { type: 'SHOW_TOOLTIP'; item: Item; x: number; y: number }
   | { type: 'HIDE_TOOLTIP' }
   | { type: 'USE_ITEM'; inventory: InventoryType; index: number; quantity?: number }
-  | { type: 'SPLIT_STACK'; inventory: InventoryType; index: number; quantity: number };
+  | { type: 'SPLIT_STACK'; inventory: InventoryType; index: number; quantity: number }
+  | { type: 'INITIALIZE_INVENTORY'; inventory: InventoryType; items: (Item | null)[] };
 
 const initialState: InventoryState = {
   mainInventory: Array(45).fill(null).map(() => ({ item: null })),
@@ -54,6 +55,45 @@ const initialState: InventoryState = {
 
 const inventoryReducer = (state: InventoryState, action: InventoryAction): InventoryState => {
   switch (action.type) {
+    case 'INITIALIZE_INVENTORY': {
+      const { inventory, items } = action;
+      
+      const inventorySlots: InventorySlot[] = items.map(item => ({ item }));
+      
+      switch (inventory) {
+        case 'main':
+          return {
+            ...state,
+            mainInventory: inventorySlots
+          };
+        case 'secondary':
+          return {
+            ...state,
+            secondaryInventory: inventorySlots
+          };
+        case 'player':
+          // Pour l'inventaire du joueur, on pourrait diviser les items entre gauche et droite
+          const leftItems = inventorySlots.slice(0, 5).map((slot, index) => ({
+            ...slot,
+            equipmentType: (['helmet', 'vest', 'gloves', 'shoes', 'weapon'] as const)[index] || 'helmet' as const
+          }));
+          const rightItems = inventorySlots.slice(5, 10).map((slot, index) => ({
+            ...slot,
+            equipmentType: (['gloves', 'shoes', 'weapon', 'accessory', 'accessory'] as const)[index] || 'accessory' as const
+          }));
+          
+          return {
+            ...state,
+            playerInventory: {
+              leftSlots: leftItems,
+              rightSlots: rightItems
+            }
+          };
+        default:
+          return state;
+      }
+    }
+
     case 'MOVE_ITEM': {
       const { from, to } = action;
       
@@ -162,6 +202,48 @@ const inventoryReducer = (state: InventoryState, action: InventoryAction): Inven
       } else {
         slot.item = null;
       }
+
+      return {
+        ...state,
+        [inventory === 'main' ? 'mainInventory' : 'secondaryInventory']: targetInventory
+      };
+    }
+
+    case 'SPLIT_STACK': {
+      const { inventory, index, quantity } = action;
+      
+      let targetInventory: InventorySlot[];
+      if (inventory === 'main') {
+        targetInventory = [...state.mainInventory];
+      } else if (inventory === 'secondary') {
+        targetInventory = [...state.secondaryInventory];
+      } else {
+        return state;
+      }
+
+      const slot = targetInventory[index];
+      if (!slot.item || slot.item.quantity <= quantity) {
+        return state;
+      }
+
+      // Trouver un slot vide pour diviser la pile
+      const emptySlotIndex = targetInventory.findIndex(s => !s.item);
+      if (emptySlotIndex === -1) {
+        return state; // Pas de slot vide disponible
+      }
+
+      // Créer le nouvel item avec la quantité divisée
+      const newItem: Item = {
+        ...slot.item,
+        id: Date.now(), // Nouvel ID temporaire
+        quantity: quantity
+      };
+
+      // Réduire la quantité de l'item original
+      slot.item = { ...slot.item, quantity: slot.item.quantity - quantity };
+      
+      // Placer le nouvel item dans le slot vide
+      targetInventory[emptySlotIndex] = { item: newItem };
 
       return {
         ...state,

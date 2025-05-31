@@ -17,7 +17,7 @@ export const Inventory: React.FC = () => {
     fakeItems[2] = { id: 2, itemId: 'water', quantity: 2 };
     fakeItems[7] = { id: 3, itemId: 'phone', quantity: 1 };
     fakeItems[12] = { id: 4, itemId: 'keys', quantity: 1 };
-    fakeItems[18] = { id: 5, itemId: 'dirty_money', quantity: 1250 };
+    fakeItems[18] = { id: 5, itemId: 'dirty_money', quantity: 12500 };
     fakeItems[11] = { id: 6, itemId: 'bandage', quantity: 5 };
     fakeItems[1] = { id: 7, itemId: 'lockpick', quantity: 3 };
     fakeItems[3] = { id: 8, itemId: 'cannabis', quantity: 10 };
