@@ -1,46 +1,47 @@
-// ==============================================
-// RESET CSS DE BASE - VERSION MODERNE  
-// ==============================================
-
-@use 'variables' as *;
-@use 'mixins' as *;
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  html,
-  body {
-    height: 100%;
-    font-family: $font-primary;
-    background-color: $primary-bg;
-    color: $text-primary;
-    overflow-x: hidden;
-  }
-  
-  #root {
-    height: 100%;
-    min-height: 100vh;
-    background-image: url('https://i.imgur.com/3pzRj9n.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-  }
-  
-  // Scrollbar globale
-  ::-webkit-scrollbar {
-    @include custom-scrollbar;
-  }
-  
-  // Sélection de texte désactivée pour l'inventaire
-  .inventory-container * {
-    user-select: none;
-  }
-  
-  // Titres avec effet lumineux
-  h1 {
-    @include text-glow;
-    @include gradient-text;
-  }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $white;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}

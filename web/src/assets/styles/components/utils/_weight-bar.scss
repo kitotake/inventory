@@ -1,0 +1,48 @@
+.weight-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    
+    .weight-fill {
+      height: 100%;
+      border-radius: inherit;
+      @include transition(width);
+      position: relative;
+      
+      &--light {
+        background: linear-gradient(90deg, $success-color 0%, #2ecc71 100%);
+      }
+      
+      &--medium {
+        background: linear-gradient(90deg, $warning-color 0%, #f1c40f 100%);
+      }
+      
+      &--heavy {
+        background: linear-gradient(90deg, $danger-color 0%, #c0392b 100%);
+      }
+      
+      &--overweight {
+        background: linear-gradient(90deg, #8e44ad 0%, #9b59b6 100%);
+        animation: pulse 1s infinite alternate;
+      }
+    }
+    
+    .weight-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      color: $white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    }
+  }
+  
+  @keyframes pulse {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }

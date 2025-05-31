@@ -1,0 +1,29 @@
+.right-inventory {
+    width: 400px;
+    height: 600px;
+    position: relative;
+    
+    // Même structure que left-inventory mais avec des styles spécifiques
+    .inventory-tabs {
+      @include flex-center;
+      gap: $spacing-xs;
+      padding: $spacing-sm $spacing-md 0;
+      
+      .tab-button {
+        padding: $spacing-sm $spacing-md;
+        background: transparent;
+        border-bottom: 2px solid transparent;
+        color: $gray;
+        @include transition(all);
+        
+        &:hover {
+          color: $white;
+        }
+        
+        &--active {
+          color: $accent-color;
+          border-bottom-color: $accent-color;
+        }
+      }
+    }
+  }

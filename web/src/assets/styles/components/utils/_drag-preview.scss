@@ -1,0 +1,18 @@
+.drag-preview {
+    position: fixed;
+    pointer-events: none;
+    z-index: $z-modal;
+    opacity: 0.8;
+    transform: rotate(-5deg);
+    @include transition(transform, 0.1s);
+    
+    .preview-slot {
+      width: $slot-size;
+      height: $slot-size;
+      background: $slot-bg;
+      border: 2px solid $accent-color;
+      border-radius: $border-radius-sm;
+      @include flex-center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    }
+  } 

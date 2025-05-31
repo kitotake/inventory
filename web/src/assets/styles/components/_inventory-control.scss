@@ -1,0 +1,51 @@
+.inventory-control {
+    @include flex-between;
+    padding: $spacing-md;
+    background: rgba(30, 40, 55, 0.9);
+    border-bottom: 1px solid $inventory-border;
+    
+    .control-group {
+      @include flex-center;
+      gap: $spacing-sm;
+    }
+    
+    .control-button {
+      padding: $spacing-xs $spacing-sm;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: $border-radius-sm;
+      color: $white;
+      font-size: $font-size-sm;
+      @include transition(all);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+      }
+      
+      &--active {
+        background: $accent-color;
+        border-color: $accent-color;
+      }
+    }
+    
+    .search-input {
+      padding: $spacing-xs $spacing-sm;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: $border-radius-sm;
+      color: $white;
+      font-size: $font-size-sm;
+      min-width: 200px;
+      
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+      
+      &:focus {
+        outline: none;
+        border-color: $accent-color;
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+      }
+    }
+  }

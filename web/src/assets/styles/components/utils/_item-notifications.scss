@@ -1,0 +1,39 @@
+.item-notifications {
+    position: fixed;
+    top: $spacing-xl;
+    right: $spacing-xl;
+    z-index: $z-notification;
+    
+    .notification {
+      background: rgba(0, 0, 0, 0.9);
+      border-left: 4px solid $accent-color;
+      border-radius: $border-radius-sm;
+      padding: $spacing-md;
+      margin-bottom: $spacing-sm;
+      min-width: 300px;
+      @include fade-in;
+      
+      &--success {
+        border-left-color: $success-color;
+      }
+      
+      &--warning {
+        border-left-color: $warning-color;
+      }
+      
+      &--error {
+        border-left-color: $danger-color;
+      }
+      
+      .notification-title {
+        font-weight: $font-weight-bold;
+        color: $white;
+        margin-bottom: $spacing-xs;
+      }
+      
+      .notification-message {
+        font-size: $font-size-sm;
+        color: $light-gray;
+      }
+    }
+  }

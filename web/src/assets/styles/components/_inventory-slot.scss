@@ -1,48 +1,76 @@
-// ==============================================
-// COMPOSANT: SLOT D'INVENTAIRE - VERSION MODERNE
-// ==============================================
-
-@use '../variables' as *;
-@use '../mixins' as *;
-
 .inventory-slot {
+    width: $slot-size;
+    height: $slot-size;
+    background: $slot-bg;
+    border: 1px solid $slot-border;
+    border-radius: $border-radius-sm;
+    @include flex-center;
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(55 51 51 / 62%);
-    border: 1px solid $border-default;
-    border-radius: $border-radius;
-    transition: all $transition-fast;
-    @include slide-in;
-    @include glossy-overlay;
-    @include hover-scale;
+    cursor: pointer;
+    @include transition(all);
+    @include slot-shadow;
     
-    // Dimensions par défaut (desktop)
-    @include inventory-slot($slot-size-desktop, $item-size-desktop, 24px);
-    
-    // Responsive
-    @include tablet {
-      @include inventory-slot($slot-size-tablet, $item-size-tablet, 20px);
-    }
-    
-    @include mobile {
-      @include inventory-slot($slot-size-mobile, $item-size-mobile, 18px);
-    }
-    
-    @include small {
-      @include inventory-slot($slot-size-small, $item-size-small, 16px);
-    }
-    
-    // États de hover
     &:hover {
-      border-color: $border-hover !important;
+      background: $slot-hover;
+      border-color: rgba(52, 152, 219, 0.5);
+      transform: translateY(-1px);
     }
     
-    // Animation échelonnée pour effet de cascade
-    @for $i from 1 through 20 {
-      &:nth-child(#{$i}) {
-        animation-delay: #{($i - 1) * 20}ms;
+    &--occupied {
+      background: $slot-occupied;
+      
+      .item-icon {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+      }
+    }
+    
+    &--active {
+      background: $slot-active;
+      border-color: $accent-color;
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+    }
+    
+    &--dragging {
+      opacity: 0.5;
+      transform: rotate(5deg);
+    }
+    
+    .item-quantity {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      background: rgba(0, 0, 0, 0.7);
+      color: $white;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      min-width: 16px;
+      text-align: center;
+    }
+    
+    .item-durability {
+      position: absolute;
+      bottom: 2px;
+      left: 2px;
+      right: 2px;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 2px;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: linear-gradient(90deg, $danger-color 0%, $warning-color 50%, $success-color 100%);
+        border-radius: inherit;
+        width: var(--durability, 100%);
+        @include transition(width);
       }
     }
   }
+  

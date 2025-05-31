@@ -1,0 +1,40 @@
+.inventory-context {
+    position: fixed;
+    background: $inventory-bg;
+    border: 1px solid $inventory-border;
+    border-radius: $border-radius-md;
+    padding: $spacing-xs;
+    z-index: $z-modal;
+    @include inventory-shadow;
+    
+    .context-item {
+      padding: $spacing-sm $spacing-md;
+      cursor: pointer;
+      @include transition(background-color);
+      border-radius: $border-radius-sm;
+      font-size: $font-size-sm;
+      white-space: nowrap;
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      
+      &--danger {
+        color: $danger-color;
+        
+        &:hover {
+          background: rgba(231, 76, 60, 0.1);
+        }
+      }
+      
+      &--disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        
+        &:hover {
+          background: transparent;
+        }
+      }
+    }
+  }
+  

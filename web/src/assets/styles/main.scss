@@ -1,23 +1,29 @@
-// ==============================================
-// FICHIER PRINCIPAL SCSS - VERSION MODERNE
-// ==============================================
-// Utilise @use au lieu de @import (recommandé par Sass)
+// Variables et utilitaires de base
+@import 'variables';
+@import 'mixins';
+@import 'reset';
 
-// 1. Variables et configuration
-@use 'variables' as *;
-@use 'mixins' as *;
+// Composants d'inventaire
+@import 'components/inventory/inventory-grid';
+@import 'components/inventory/inventory-hotbar';
+@import 'components/inventory/inventory-slot';
+@import 'components/inventory/inventory-context';
+@import 'components/inventory/inventory-control';
+@import 'components/inventory/inventory-secondary';
+@import 'components/inventory/left-inventory';
+@import 'components/inventory/right-inventory';
+@import 'components/inventory/slot-tooltip';
+@import 'components/inventory/useful-controls';
 
-// 2. Reset et base
-@use 'reset';
+// Transitions
+@import 'components/transitions/fade';
+@import 'components/transitions/slide-up';
 
-// 3. Styles globaux de l'inventaire
-@use 'inventory';
-
-// 4. Composants existants
-@use 'components/inventory-slot';
-@use 'components/inventory-grid';
-
-// 5. Composants optionnels (décommentez si vous les créez)
-// @use 'components/inventory-secondary';
-// @use 'components/tooltip';
-// @use 'components/player-inventory';
+// Utilitaires
+@import 'components/utils/divider';
+@import 'components/utils/drag-preview';
+@import 'components/utils/item-notifications';
+@import 'components/utils/keypress';
+@import 'components/utils/tooltip';
+@import 'components/utils/weight-bar';
+@import 'components/utils/menu/menu';
