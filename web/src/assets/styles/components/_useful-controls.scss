@@ -1,4 +1,8 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
 .useful-controls {
+  margin-top: 700px;
     position: fixed;
     top: $spacing-lg;
     right: $spacing-lg;

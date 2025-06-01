@@ -1,121 +1,217 @@
+@use '../../../variables' as *;
+@use '../../../mixins' as *;
+@use '../../../reset' as *;
+@use 'sass:color';
+
 .menu {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: $inventory-bg;
-    border: 1px solid $inventory-border;
-    border-radius: $border-radius-lg;
-    padding: $spacing-xl;
-    min-width: 400px;
-    z-index: $z-modal;
-    @include inventory-shadow;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: $inventory-bg;
+  border: 1px solid $inventory-border;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  min-width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: $z-modal;
+  @include inventory-shadow;
+  
+  .menu-header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
     
-    .menu-header {
-      text-align: center;
-      margin-bottom: $spacing-xl;
-      
-      .menu-title {
-        font-size: $font-size-2xl;
-        font-weight: $font-weight-bold;
-        color: $white;
-        margin-bottom: $spacing-sm;
-      }
-      
-      .menu-subtitle {
-        color: $gray;
-        font-size: $font-size-sm;
-      }
+    .menu-title {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $white;
+      margin-bottom: $spacing-sm;
     }
     
-    .menu-content {
-      .menu-section {
-        margin-bottom: $spacing-lg;
-        
-        .section-title {
-          font-size: $font-size-lg;
-          font-weight: $font-weight-medium;
-          color: $white;
-          margin-bottom: $spacing-md;
-          padding-bottom: $spacing-xs;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .menu-item {
-          @include flex-between;
-          padding: $spacing-sm;
-          margin-bottom: $spacing-xs;
-          background: rgba(255, 255, 255, 0.05);
-          border-radius: $border-radius-sm;
-          cursor: pointer;
-          @include transition(background-color);
-          
-          &:hover {
-            background: rgba(255, 255, 255, 0.1);
-          }
-          
-          .item-label {
-            color: $white;
-            font-size: $font-size-sm;
-          }
-          
-          .item-value {
-            color: $accent-color;
-            font-weight: $font-weight-medium;
-          }
-          
-          .item-keybind {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-size: $font-size-xs;
-            font-family: $font-family-mono;
-          }
-        }
-      }
+    .menu-subtitle {
+      color: $gray;
+      font-size: $font-size-sm;
     }
-    
-    .menu-footer {
-      @include flex-center;
-      gap: $spacing-md;
-      margin-top: $spacing-xl;
-      padding-top: $spacing-lg;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .menu-content {
+    .menu-section {
+      margin-bottom: $spacing-lg;
       
-      .menu-button {
-        padding: $spacing-sm $spacing-lg;
-        background: $accent-color;
-        color: $white;
-        border-radius: $border-radius-sm;
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      .section-title {
+        font-size: $font-size-lg;
         font-weight: $font-weight-medium;
-        @include transition(all);
+        color: $white;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-xs;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .menu-item {
+        @include flex-between;
+        padding: $spacing-sm;
+        margin-bottom: $spacing-xs;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: $border-radius-sm;
+        cursor: pointer;
+        @include transition(background-color);
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
         
         &:hover {
-          background: darken($accent-color, 10%);
+          background: rgba(255, 255, 255, 0.1);
+        }
+        
+        &:focus {
+          outline: 2px solid $accent-color;
+          outline-offset: 2px;
+        }
+        
+        &.disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          pointer-events: none;
+        }
+        
+        .item-label {
+          color: $white;
+          font-size: $font-size-sm;
+          flex: 1;
+        }
+        
+        .item-value {
+          color: $accent-color;
+          font-weight: $font-weight-medium;
+          margin-left: $spacing-sm;
+        }
+        
+        .item-keybind {
+          background: rgba(255, 255, 255, 0.1);
+          padding: 2px 6px;
+          border-radius: 3px;
+          font-size: $font-size-xs;
+          font-family: $font-family-mono;
+          color: $white;
+          margin-left: $spacing-sm;
+          min-width: fit-content;
+        }
+      }
+    }
+  }
+  
+  .menu-footer {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+    padding-top: $spacing-lg;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .menu-button {
+      padding: $spacing-sm $spacing-lg;
+      background: $accent-color;
+      color: $white;
+      border: none;
+      border-radius: $border-radius-sm;
+      font-weight: $font-weight-medium;
+      font-size: $font-size-sm;
+      cursor: pointer;
+      @include transition(all);
+      
+      &:hover {
+        background: color.adjust($accent-color, $lightness: -10%);
+        transform: translateY(-1px);
+      }
+      
+      &:focus {
+        outline: 2px solid rgba(255, 255, 255, 0.5);
+        outline-offset: 2px;
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+      
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      
+      &--secondary {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
           transform: translateY(-1px);
         }
         
-        &--secondary {
+        &:disabled {
           background: transparent;
-          border: 1px solid rgba(255, 255, 255, 0.2);
-          
-          &:hover {
-            background: rgba(255, 255, 255, 0.1);
-          }
+          border-color: rgba(255, 255, 255, 0.1);
         }
       }
     }
   }
+}
+
+// Overlay pour les modales
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: $z-modal - 1;
+  backdrop-filter: blur(4px);
   
-  // Overlay pour les modales
-  .menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: $z-modal - 1;
-    backdrop-filter: blur(4px);
+  // Animation d'apparition
+  opacity: 0;
+  @include transition(opacity);
+  
+  &.active {
+    opacity: 1;
   }
+}
+
+// Animation d'apparition du menu
+.menu {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9);
+  @include transition(all);
   
+  &.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .menu {
+    min-width: 300px;
+    max-width: 95vw;
+    padding: $spacing-lg;
+    
+    .menu-header .menu-title {
+      font-size: $font-size-xl;
+    }
+    
+    .menu-footer {
+      flex-direction: column;
+      
+      .menu-button {
+        width: 100%;
+      }
+    }
+  }
+}

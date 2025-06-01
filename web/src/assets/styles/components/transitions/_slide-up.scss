@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../mixins' as *;
+
 .slide-up-enter {
     transform: translateY(100%);
     opacity: 0;

@@ -1,13 +1,18 @@
 @use '../variables' as *;
+@use '../mixins' as *;
 
 .inventory-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, $slot-size);
+    display: flex;
+    
+   justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
     gap: $slot-gap;
     padding: $spacing-md;
     background: $inventory-bg;
     border-radius: $border-radius-md;
     border: 1px solid $inventory-border;
+    
     @include inventory-shadow;
     
     &--hotbar {

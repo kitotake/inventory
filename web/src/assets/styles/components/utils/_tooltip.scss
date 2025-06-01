@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../mixins' as *;
+
 .tooltip {
     position: absolute;
     background: rgba(0, 0, 0, 0.9);

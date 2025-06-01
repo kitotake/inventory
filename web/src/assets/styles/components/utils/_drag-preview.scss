@@ -1,3 +1,6 @@
+@use '../../variables' as *;
+@use '../../mixins' as *;
+
 .drag-preview {
     position: fixed;
     pointer-events: none;

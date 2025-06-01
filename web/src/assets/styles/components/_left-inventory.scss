@@ -1,3 +1,6 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
 .left-inventory {
     width: 400px;
     height: 600px;
