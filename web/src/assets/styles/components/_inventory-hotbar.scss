@@ -32,6 +32,13 @@
         font-size: $font-size-xs;
         font-weight: $font-weight-bold;
       }
+
+      .inventory-hotbar__slots{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.35rem;
+      }
     }
   }
   

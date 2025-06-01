@@ -8,7 +8,7 @@ export const InventoryHotbar: React.FC = () => {
 
   return (
     <div className="inventory-hotbar">
-      <h3 className="inventory-hotbar__title">Barre d'actions</h3>
+      <h3 className="inventory-hotbar__title">vos poches</h3>
       <div className="inventory-hotbar__slots">
         {Array.from({ length: 5 }, (_, i) => (
           <div key={i + 1} className="inventory-hotbar__slot-wrapper">
@@ -17,9 +17,7 @@ export const InventoryHotbar: React.FC = () => {
               inventory="hotbar"
               item={hotbar[i + 1]}
             />
-            <div className="inventory-hotbar__slot-number">
-              {i + 1}
-            </div>
+           
           </div>
         ))}
       </div>
