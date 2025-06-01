@@ -1,3 +1,4 @@
+// Fade.tsx
 import React from 'react';
 
 interface FadeProps {
@@ -13,9 +14,29 @@ export const Fade: React.FC<FadeProps> = ({
 }) => {
   return (
     <div
-      className={`transition-opacity ease-in-out ${
-        isVisible ? 'opacity-100' : 'opacity-0'
-      }`}
+      className={`fade-transition ${isVisible ? 'fade-transition--visible' : 'fade-transition--hidden'}`}
+      style={{ transitionDuration: `${duration}ms` }}
+    >
+      {children}
+    </div>
+  );
+};
+
+// SlideUp.tsx
+interface SlideUpProps {
+  isVisible: boolean;
+  children: React.ReactNode;
+  duration?: number;
+}
+
+export const SlideUp: React.FC<SlideUpProps> = ({
+  isVisible,
+  children,
+  duration = 300
+}) => {
+  return (
+    <div
+      className={`slide-up-transition ${isVisible ? 'slide-up-transition--visible' : 'slide-up-transition--hidden'}`}
       style={{ transitionDuration: `${duration}ms` }}
     >
       {children}

@@ -22,12 +22,12 @@ export const InventoryControl: React.FC = () => {
 
   return (
     <Fade isVisible={isVisible}>
-      <div className="flex gap-4 max-w-6xl w-full h-full max-h-screen p-4">
-        <div className="flex flex-col gap-4 flex-1">
+      <div className="inventory-control">
+        <div className="inventory-control__left">
           <LeftInventory />
           <InventoryHotbar />
         </div>
-        <div className="flex flex-col gap-4 flex-1">
+        <div className="inventory-control__right">
           <RightInventory />
           <UsefulControls />
         </div>

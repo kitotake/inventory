@@ -2,3 +2,5 @@ modules/logs/**/
 .cfg
 node_modules
 .idea
+web/src/assets/styles/main.css
+web/src/assets/styles/main.css.map

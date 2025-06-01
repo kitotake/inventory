@@ -1,3 +1,5 @@
+import { Slot } from "./slot";
+
 export interface Inventory {
     type: string;
     slots: number;

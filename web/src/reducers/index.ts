@@ -1,4 +1,9 @@
-import { InventoryState } from '../typings';
+import { InventoryState } from '../typings/state';
+import { setupInventory } from '../reducers/setupInventory';
+import { moveSlots } from '../reducers/moveSlots';
+import { swapSlots } from '../reducers/swapSlots';
+import { stackSlots } from '../reducers/stackSlots';
+import { refreshSlots } from '../reducers/refreshSlots';
 
 export interface Action {
   type: string;

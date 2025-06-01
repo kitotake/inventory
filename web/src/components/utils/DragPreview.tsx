@@ -14,18 +14,18 @@ export const DragPreview: React.FC = () => {
 
   return (
     <div
-      className="fixed z-50 pointer-events-none"
+      className="drag-preview"
       style={{
         left: currentOffset.x,
         top: currentOffset.y,
         transform: 'translate(-50%, -50%)'
       }}
     >
-      <div className="bg-gray-800 border border-gray-600 rounded-lg p-2 shadow-lg">
+      <div className="drag-preview__container">
         <img
           src={item.image || '/images/default.png'}
           alt={item.label}
-          className="w-12 h-12 object-cover rounded"
+          className="drag-preview__image"
         />
       </div>
     </div>

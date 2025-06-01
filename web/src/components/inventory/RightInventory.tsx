@@ -11,10 +11,10 @@ export const RightInventory: React.FC = () => {
   if (!rightInventory.name) return null;
 
   return (
-    <div className="bg-gray-900 rounded-lg p-4 border border-gray-700">
-      <div className="flex justify-between items-center mb-4">
-        <h3 className="text-white text-lg font-semibold">{rightInventory.label}</h3>
-        <span className="text-gray-400 text-sm">
+    <div className="inventory-panel">
+      <div className="inventory-panel__header">
+        <h3 className="inventory-panel__title">{rightInventory.label}</h3>
+        <span className="inventory-panel__slots-count">
           {Object.keys(rightInventory.items).length} / {rightInventory.slots}
         </span>
       </div>

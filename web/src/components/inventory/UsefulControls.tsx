@@ -21,32 +21,32 @@ export const UsefulControls: React.FC = () => {
   };
 
   return (
-    <div className="bg-gray-900 rounded-lg p-4 border border-gray-700">
-      <h3 className="text-white text-lg font-semibold mb-4">Contrôles</h3>
-      <div className="space-y-2">
+    <div className="useful-controls">
+      <h3 className="useful-controls__title">Contrôles</h3>
+      <div className="useful-controls__buttons">
         <button
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded transition-colors"
+          className="useful-controls__button useful-controls__button--sort"
           onClick={handleSortInventory}
         >
           Trier l'inventaire
         </button>
         
         <button
-          className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded transition-colors"
+          className="useful-controls__button useful-controls__button--transfer"
           onClick={handleTransferAll}
         >
           Transférer tout
         </button>
         
         <button
-          className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded transition-colors"
+          className="useful-controls__button useful-controls__button--close"
           onClick={handleCloseInventory}
         >
           Fermer
         </button>
       </div>
       
-      <div className="mt-4 text-xs text-gray-400">
+      <div className="useful-controls__help">
         <div>• Clic droit pour le menu contextuel</div>
         <div>• Glisser-déposer pour déplacer</div>
         <div>• Shift + clic pour déplacer rapidement</div>
@@ -55,5 +55,3 @@ export const UsefulControls: React.FC = () => {
     </div>
   );
 };
-
-export default InventoryApp;

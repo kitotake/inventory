@@ -1,4 +1,4 @@
-import { InventoryState } from '../typings';
+import { InventoryState } from '../typings/state';
 
 export const setupInventory = (state: InventoryState, payload: any): InventoryState => {
   return {

@@ -30,14 +30,11 @@ export const ItemNotifications: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed top-4 right-4 z-50 space-y-2">
+    <div className="item-notifications">
       {notifications.map(notification => (
         <div
           key={notification.id}
-          className={`px-4 py-2 rounded-lg shadow-lg text-white ${
-            notification.type === 'success' ? 'bg-green-600' :
-            notification.type === 'error' ? 'bg-red-600' : 'bg-blue-600'
-          }`}
+          className={`item-notifications__item item-notifications__item--${notification.type}`}
         >
           {notification.message}
         </div>

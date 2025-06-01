@@ -1,6 +1,6 @@
 import React from 'react';
-import { useContextMenu } from '../../store/contextMenu';
-import { fetchNui } from '../../utils/fetchNui';
+import { useContextMenu } from '../../../store/contextMenu';
+import { fetchNui } from '../../../utils/fetchNui';
 
 export const Menu: React.FC = () => {
   const { isVisible, x, y, item, slot, inventory, setContextMenu } = useContextMenu();
@@ -24,25 +24,25 @@ export const Menu: React.FC = () => {
 
   return (
     <div
-      className="fixed z-50 bg-gray-800 border border-gray-600 rounded-lg shadow-lg py-2 min-w-32"
+      className="context-menu"
       style={{ left: x, top: y }}
     >
       {item?.useable && (
         <button
-          className="w-full px-4 py-2 text-left text-white hover:bg-gray-700 transition-colors"
+          className="context-menu__item"
           onClick={handleUse}
         >
           Utiliser
         </button>
       )}
       <button
-        className="w-full px-4 py-2 text-left text-white hover:bg-gray-700 transition-colors"
+        className="context-menu__item"
         onClick={handleGive}
       >
         Donner
       </button>
       <button
-        className="w-full px-4 py-2 text-left text-white hover:bg-gray-700 transition-colors"
+        className="context-menu__item"
         onClick={handleDrop}
       >
         Jeter

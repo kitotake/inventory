@@ -1,28 +1,22 @@
 import { create } from 'zustand';
 
-interface ContextMenuStore {
+interface TooltipStore {
   isVisible: boolean;
+  content: string;
   x: number;
   y: number;
-  item: any;
-  slot: number;
-  inventory: string;
-  setContextMenu: (data: {
+  setTooltip: (data: {
     isVisible: boolean;
+    content?: string;
     x?: number;
     y?: number;
-    item?: any;
-    slot?: number;
-    inventory?: string;
   }) => void;
 }
 
-export const useContextMenu = create<ContextMenuStore>((set) => ({
+export const useTooltip = create<TooltipStore>((set) => ({
   isVisible: false,
+  content: '',
   x: 0,
   y: 0,
-  item: null,
-  slot: 0,
-  inventory: '',
-  setContextMenu: (data) => set(data)
+  setTooltip: (data) => set(data)
 }));

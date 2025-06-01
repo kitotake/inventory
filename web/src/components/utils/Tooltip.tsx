@@ -8,7 +8,7 @@ export const Tooltip: React.FC = () => {
 
   return (
     <div
-      className="fixed z-50 bg-gray-900 text-white px-3 py-2 rounded-lg shadow-lg text-sm pointer-events-none"
+      className="tooltip"
       style={{ left: x, top: y }}
     >
       {content}

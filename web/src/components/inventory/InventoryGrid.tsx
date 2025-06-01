@@ -38,7 +38,7 @@ export const InventoryGrid: React.FC<InventoryGridProps> = ({
   return (
     <div 
       ref={drop}
-      className="grid grid-cols-5 gap-2 p-4 bg-gray-800 rounded-lg border border-gray-600"
+      className="inventory-grid"
     >
       {renderSlots()}
     </div>

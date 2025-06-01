@@ -1,3 +1,7 @@
+import { Inventory } from "./inventory";
+import { Item } from "./Item";
+import { Slot } from "./slot";
+
 export interface InventoryState {
     leftInventory: Inventory;
     rightInventory: Inventory;

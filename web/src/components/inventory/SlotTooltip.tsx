@@ -22,32 +22,32 @@ export const SlotTooltip: React.FC<SlotTooltipProps> = ({
 
   return (
     <div
-      className="fixed z-50 bg-gray-900 border border-gray-600 rounded-lg p-3 shadow-lg max-w-xs"
+      className="slot-tooltip"
       style={{ left: x, top: y }}
     >
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-white font-semibold">{item.label}</span>
+      <div className="slot-tooltip__header">
+        <span className="slot-tooltip__title">{item.label}</span>
         {item.rare && (
-          <span className="bg-yellow-600 text-yellow-100 px-2 py-1 rounded text-xs">
+          <span className="slot-tooltip__rare-badge">
             Rare
           </span>
         )}
       </div>
       
-      <div className="text-gray-300 text-sm space-y-1">
+      <div className="slot-tooltip__content">
         <div>Quantité: {count}</div>
         <div>Poids: {formatWeight(item.weight * count)} kg</div>
         <div>Type: {item.type}</div>
         
         {item.durability !== undefined && (
-          <div className="flex items-center gap-1">
-            <ClockIcon className="w-3 h-3" />
+          <div className="slot-tooltip__durability">
+            <ClockIcon className="slot-tooltip__durability-icon" />
             Durabilité: {item.durability}/{item.maxDurability || 100}
           </div>
         )}
         
         {item.description && (
-          <div className="text-gray-400 text-xs mt-2 pt-2 border-t border-gray-700">
+          <div className="slot-tooltip__description">
             {item.description}
           </div>
         )}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDrag, useDrop } from 'react-dnd';
-import { Slot } from '../../typings';
+import { Slot } from '../../typings/slot';
 import { useImagePath } from '../../store/imagepath';
 import { useContextMenu } from '../../store/contextMenu';
 import { useTooltip } from '../../store/tooltip';
@@ -68,15 +68,18 @@ export const InventorySlot: React.FC<InventorySlotProps> = ({
     setTooltip({ isVisible: false });
   };
 
+  // Generate dynamic classes based on state
+  const slotClasses = [
+    'inventory-slot',
+    isOver && 'inventory-slot--drop-target',
+    isDragging && 'inventory-slot--dragging',
+    item?.item?.rare && 'inventory-slot--rare'
+  ].filter(Boolean).join(' ');
+
   return (
     <div
       ref={(node) => drag(drop(node))}
-      className={`
-        relative w-16 h-16 bg-gray-700 border-2 rounded-lg cursor-pointer
-        transition-all duration-200 hover:bg-gray-600
-        ${isOver ? 'border-blue-400 bg-blue-900' : getItemRarityColor(item?.item?.rare || false)}
-        ${isDragging ? 'opacity-50' : ''}
-      `}
+      className={slotClasses}
       onContextMenu={handleRightClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -86,23 +89,20 @@ export const InventorySlot: React.FC<InventorySlotProps> = ({
           <img
             src={`${imagePath}${item.item.name}.png`}
             alt={item.item.label}
-            className="w-full h-full object-cover rounded"
+            className="inventory-slot__image"
             onError={(e) => {
-              (e.target as HTMLImageElement).src = '/images/default.png';
+              (e.target as HTMLImageElement).src = '../src/images/default.png';
             }}
           />
           {item.count > 1 && (
-            <div className="absolute bottom-1 right-1 bg-black bg-opacity-75 text-white text-xs px-1 rounded">
+            <div className="inventory-slot__count">
               {item.count}
             </div>
           )}
           {item.item.durability !== undefined && (
-            <div className="absolute top-1 left-1 w-8 h-1 bg-gray-600 rounded">
+            <div className="inventory-slot__durability">
               <div
-                className={`h-full rounded ${getDurabilityColor(
-                  item.item.durability,
-                  item.item.maxDurability || 100
-                )}`}
+                className="inventory-slot__durability-bar"
                 style={{
                   width: `${(item.item.durability / (item.item.maxDurability || 100)) * 100}%`
                 }}

@@ -2,7 +2,8 @@
 // src/main.tsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App.tsx';
+import App from './App';
+//import './assets/styles/main.scss';
 import './index.css';
 import { debugData } from './utils/debugData';
 
