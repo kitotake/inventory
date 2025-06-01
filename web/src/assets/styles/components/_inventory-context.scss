@@ -1,3 +1,6 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
 .inventory-context {
     position: fixed;
     background: $inventory-bg;

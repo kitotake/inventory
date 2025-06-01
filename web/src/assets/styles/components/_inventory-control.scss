@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .inventory-control {
     @include flex-between;
     padding: $spacing-md;

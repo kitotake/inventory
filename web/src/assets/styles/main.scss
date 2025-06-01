@@ -1,29 +1,67 @@
-// Variables et utilitaires de base
-@import 'variables';
-@import 'mixins';
-@import 'reset';
 
-// Composants d'inventaire
-@import 'components/inventory/inventory-grid';
-@import 'components/inventory/inventory-hotbar';
-@import 'components/inventory/inventory-slot';
-@import 'components/inventory/inventory-context';
-@import 'components/inventory/inventory-control';
-@import 'components/inventory/inventory-secondary';
-@import 'components/inventory/left-inventory';
-@import 'components/inventory/right-inventory';
-@import 'components/inventory/slot-tooltip';
-@import 'components/inventory/useful-controls';
+@use './variables' as *;
+@use './reset' as *;
+@use './mixins' as *;
 
-// Transitions
-@import 'components/transitions/fade';
-@import 'components/transitions/slide-up';
 
-// Utilitaires
-@import 'components/utils/divider';
-@import 'components/utils/drag-preview';
-@import 'components/utils/item-notifications';
-@import 'components/utils/keypress';
-@import 'components/utils/tooltip';
-@import 'components/utils/weight-bar';
-@import 'components/utils/menu/menu';
+@use './components/inventory-context' as *;
+@use './components/inventory-control' as *;
+@use './components/inventory-grid' as *;
+
+@use './components/inventory-hotbar' as  *;
+@use './components/inventory-secondary' as *;
+@use './components/inventory-slot' as *;
+@use './components/left-inventory' as *;
+@use './components/right-inventory' as *;
+@use './components/slot-tooltip' as *;
+@use './components/useful-controls' as *;
+
+
+@use './components/transitions/fade' as *;
+@use './components/transitions/slide-up' as *;
+
+
+@use './components/utils/divider' as *;
+@use './components/utils/drag-preview' as *;
+@use './components/utils/item-notifications' as *;
+@use './components/utils/keypress' as *;
+@use './components/utils/tooltip' as *;
+@use './components/utils/utilities' as *;
+@use './components/utils/weight-bar' as *;
+@use './components/utils/menu/menu' as *;
+
+
+
+
+
+
+// @use './variables' as *;
+// @use './mixins' as *;
+// @use './reset' as *;
+
+// @use './components/chat' as *;
+
+// // Composants d'inventaire
+// @import './components/inventory/inventory-grid';
+// @import './components/inventory/inventory-hotbar';
+// @import './components/inventory/inventory-slot';
+// @import './components/inventory/inventory-context';
+// @import './components/inventory/inventory-control';
+// @import './components/inventory/inventory-secondary' ;
+// @import './components/inventory/left-inventory';
+// @import 'components/inventory/right-inventory';
+// @import 'components/inventory/slot-tooltip';
+// @import 'components/inventory/useful-controls';
+
+// // Transitions
+// @import 'components/transitions/fade';
+// @import 'components/transitions/slide-up';
+
+// // Utilitaires
+// @import 'components/utils/divider';
+// @import 'components/utils/drag-preview';
+// @import 'components/utils/item-notifications';
+// @import 'components/utils/keypress';
+// @import 'components/utils/tooltip';
+// @import 'components/utils/weight-bar';
+// @import 'components/utils/menu/menu';

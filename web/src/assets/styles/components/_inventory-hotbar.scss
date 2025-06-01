@@ -1,3 +1,5 @@
+@use '../variables' as *;
+
 .inventory-hotbar {
     position: fixed;
     bottom: $spacing-lg;

@@ -1,3 +1,6 @@
+@use '../variables' as *;
+
+
 .inventory-slot {
     width: $slot-size;
     height: $slot-size;
