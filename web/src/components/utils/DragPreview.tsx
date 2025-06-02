@@ -23,7 +23,7 @@ export const DragPreview: React.FC = () => {
     >
       <div className="drag-preview__container">
         <img
-          src={item.image || '/images/default.png'}
+          src={item.image || '../src/images/default.png'}
           alt={item.label}
           className="drag-preview__image"
         />

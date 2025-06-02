@@ -1,0 +1,279 @@
+// inventory-central.scss
+.inventory-central {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 0 1rem;
+  
+    &__container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+  
+    &__controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+  
+    &__button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      }
+  
+      &:active {
+        transform: translateY(0);
+      }
+  
+      &:disabled {
+        background: rgba(255, 255, 255, 0.1);
+        cursor: not-allowed;
+        opacity: 0.5;
+        transform: none;
+        box-shadow: none;
+      }
+  
+      &--left {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+  
+        &:hover {
+          box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+        }
+      }
+  
+      &--right {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+  
+        &:hover {
+          box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+        }
+      }
+    }
+  
+    &__icon {
+      width: 24px;
+      height: 24px;
+    }
+  
+    &__quantity {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 25px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  
+    &__quantity-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+  
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.1);
+      }
+  
+      &:active {
+        transform: scale(0.95);
+      }
+  
+      &:disabled {
+        background: rgba(255, 255, 255, 0.05);
+        cursor: not-allowed;
+        opacity: 0.5;
+        transform: none;
+      }
+  
+      &--decrease {
+        margin-right: 8px;
+      }
+  
+      &--increase {
+        margin-left: 8px;
+      }
+    }
+  
+    &__quantity-icon {
+      width: 16px;
+      height: 16px;
+    }
+  
+    &__quantity-input {
+      width: 80px;
+      height: 32px;
+      background: transparent;
+      border: none;
+      color: white;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+  
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+  
+      &:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+      }
+  
+      // Masquer les flèches du input number
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+  
+      &[type=number] {
+        -moz-appearance: textfield;
+      }
+    }
+  
+    &__info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  
+    &__slot-count {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  
+    &__label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2px;
+    }
+  
+    &__value {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+  }
+  
+  // Responsive design
+  @media (max-width: 768px) {
+    .inventory-central {
+      margin: 0 0.5rem;
+      padding: 0.5rem;
+  
+      &__controls {
+        gap: 0.5rem;
+      }
+  
+      &__button {
+        width: 40px;
+        height: 40px;
+      }
+  
+      &__icon {
+        width: 20px;
+        height: 20px;
+      }
+  
+      &__quantity-input {
+        width: 60px;
+        font-size: 14px;
+      }
+    }
+  }
+  
+  // Animation d'entrée
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .inventory-central {
+    animation: slideInUp 0.3s ease-out;
+  }
+  
+  // States pour les boutons
+  .inventory-central__button {
+    &.loading {
+      pointer-events: none;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .inventory-central__layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  
+  .inventory-central__left,
+  .inventory-central__right {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  
+  .inventory-clothing-slot {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+  

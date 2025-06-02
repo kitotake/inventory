@@ -6,6 +6,7 @@ import { useNuiEvent } from '../../hooks/useNuiEvent';
 const initialState: InventoryState = {
   leftInventory: {} as any,
   rightInventory: {} as any,
+  clothingInventory: [],
   itemsList: {},
   hotbar: {},
   isBusy: false,
