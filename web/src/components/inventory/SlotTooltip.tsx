@@ -1,6 +1,6 @@
 import React from 'react';
-import { Item } from '../../typings';
-import { ClockIcon } from '../icons/ClockIcon';
+import { Item } from '../../typings/Item';
+import { ClockIcon } from '../utils/icons/ClockIcon';
 import { formatWeight } from '../../utils/misc';
 
 interface SlotTooltipProps {

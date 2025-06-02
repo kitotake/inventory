@@ -3,8 +3,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-//import './assets/styles/main.scss';
-import './index.css';
+import './assets/styles/main.scss';
+//import './assets/styles/main.css';
+//import './index.css';
 import { debugData } from './utils/debugData';
 
 // Debug data pour le développement

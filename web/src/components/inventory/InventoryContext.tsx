@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
-import { InventoryState } from '../../typings';
+import { InventoryState } from '../../typings/state';
 import { inventoryReducer } from '../../reducers';
 import { useNuiEvent } from '../../hooks/useNuiEvent';
 

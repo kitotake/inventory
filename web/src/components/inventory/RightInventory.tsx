@@ -1,6 +1,6 @@
 import React from 'react';
 import { useInventoryContext } from './InventoryContext';
-import { InventoryGrid } from './InventoryGrid';
+import { Inventorysecond } from './inventorysecondary';
 import { WeightBar } from '../utils/WeightBar';
 import { Divider } from '../utils/Divider';
 
@@ -26,7 +26,7 @@ export const RightInventory: React.FC = () => {
       
       <Divider />
       
-      <InventoryGrid 
+      <Inventorysecond 
         inventory={rightInventory} 
         inventoryType={rightInventory.name} 
       />

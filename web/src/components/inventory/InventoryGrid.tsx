@@ -1,6 +1,6 @@
 import React from 'react';
 import { useDrop } from 'react-dnd';
-import { Inventory } from '../../typings';
+import { Inventory } from '../../typings/inventory';
 import { InventorySlot } from './InventorySlot';
 
 interface InventoryGridProps {
