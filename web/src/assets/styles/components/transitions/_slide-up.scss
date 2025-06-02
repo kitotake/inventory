@@ -2,23 +2,23 @@
 @use '../../mixins' as *;
 
 .slide-up-enter {
-    transform: translateY(100%);
-    opacity: 0;
-  }
-  
-  .slide-up-enter-active {
-    transform: translateY(0);
-    opacity: 1;
-    @include transition(all, $transition-medium);
-  }
-  
-  .slide-up-exit {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  
-  .slide-up-exit-active {
-    transform: translateY(100%);
-    opacity: 0;
-    @include transition(all, $transition-medium);
-  } 
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.slide-up-enter-active {
+  transform: translateY(0);
+  opacity: 1;
+  transition: all var(--transition-normal);
+}
+
+.slide-up-exit {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.slide-up-exit-active {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all var(--transition-normal);
+}

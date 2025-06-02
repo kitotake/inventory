@@ -2,41 +2,33 @@
 @use '../../mixins' as *;
 
 .item-notifications {
-    position: fixed;
-    top: $spacing-xl;
-    right: $spacing-xl;
-    z-index: $z-notification;
-    
-    .notification {
-      background: rgba(0, 0, 0, 0.9);
-      border-left: 4px solid $accent-color;
-      border-radius: $border-radius-sm;
-      padding: $spacing-md;
-      margin-bottom: $spacing-sm;
-      min-width: 300px;
-      @include fade-in;
-      
-      &--success {
-        border-left-color: $success-color;
-      }
-      
-      &--warning {
-        border-left-color: $warning-color;
-      }
-      
-      &--error {
-        border-left-color: $danger-color;
-      }
-      
-      .notification-title {
-        font-weight: $font-weight-bold;
-        color: $white;
-        margin-bottom: $spacing-xs;
-      }
-      
-      .notification-message {
-        font-size: $font-size-sm;
-        color: $light-gray;
-      }
+  position: fixed;
+  top: var(--spacing-xl);
+  right: var(--spacing-xl);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+
+  .notification {
+    @include panel-base;
+    padding: var(--spacing-md);
+    min-width: 250px;
+    animation: slideInRight 0.3s ease;
+
+    &--success { border-left: 4px solid var(--color-success); }
+    &--warning { border-left: 4px solid var(--color-warning); }
+    &--error { border-left: 4px solid var(--color-danger); }
+    &--info { border-left: 4px solid var(--color-info); }
+
+    &__title {
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    &__message {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
     }
   }
+}

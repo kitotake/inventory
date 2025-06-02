@@ -2,64 +2,52 @@
 @use '../mixins' as *;
 
 .useful-controls {
-  margin-top: 700px;
-    position: fixed;
-    top: $spacing-lg;
-    right: $spacing-lg;
-    @include flex-column;
-    gap: $spacing-sm;
-    
-    .control-panel {
-      background: $inventory-bg;
-      border: 1px solid $inventory-border;
-      border-radius: $border-radius-md;
-      padding: $spacing-md;
-      min-width: 200px;
-      
-      .panel-title {
-        font-size: $font-size-sm;
-        font-weight: $font-weight-bold;
-        color: $white;
-        margin-bottom: $spacing-sm;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-      
-      .control-row {
-        @include flex-between;
-        margin-bottom: $spacing-xs;
-        
-        .control-label {
-          font-size: $font-size-sm;
-          color: $gray;
-        }
-        
-        .control-value {
-          font-size: $font-size-sm;
-          color: $white;
-          font-weight: $font-weight-medium;
-        }
-      }
-    }
-    
-    .quick-actions {
+  @include panel-base;
+  padding: var(--spacing-md);
+  min-width: 250px;
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+
+    button {
       @include flex-center;
-      gap: $spacing-xs;
-      
-      .quick-button {
-        width: 40px;
-        height: 40px;
-        @include flex-center;
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 50%;
-        color: $white;
-        @include transition(all);
-        
-        &:hover {
-          background: rgba(255, 255, 255, 0.2);
-          transform: scale(1.1);
-        }
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-md);
+      color: var(--color-text-primary);
+      font-size: 0.875rem;
+      transition: all var(--transition-fast);
+      gap: var(--spacing-xs);
+
+      &:hover {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
       }
     }
   }
+
+  &__help {
+    border-top: 1px solid var(--color-border-primary);
+    padding-top: var(--spacing-md);
+
+    .help-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xs);
+      font-size: 0.75rem;
+
+      .key {
+        color: var(--color-text-muted);
+        font-weight: 500;
+      }
+
+      .action {
+        color: var(--color-text-secondary);
+      }
+    }
+  }
+}

@@ -2,43 +2,39 @@
 @use '../mixins' as *;
 
 .inventory-hotbar {
-    position: fixed;
-    bottom: $spacing-lg;
-    left: 50%;
-    transform: translateX(-50%);
-    @include flex-center;
-    gap: $spacing-xs;
-    padding: $spacing-sm;
-    background: $inventory-bg;
-    border-radius: $border-radius-lg;
-    border: 1px solid $inventory-border;
-    @include inventory-shadow;
-    z-index: 100;
-    
-    .hotbar-slot {
+  @include flex-center;
+  position: fixed;
+  bottom: var(--spacing-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  &__slots {
+    display: flex;
+    gap: var(--spacing-xs);
+    background: rgba(30, 41, 59, 0.9);
+    backdrop-filter: blur(10px);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-primary);
+
+    .inventory-slot {
       position: relative;
-      
+
       &::before {
         content: attr(data-key);
         position: absolute;
         top: -8px;
-        right: -8px;
-        background: $accent-color;
-        color: $white;
-        border-radius: 50%;
-        width: 20px;
-        height: 20px;
-        @include flex-center;
-        font-size: $font-size-xs;
-        font-weight: $font-weight-bold;
+        left: 2px;
+        font-size: 0.6rem;
+        color: var(--color-text-muted);
+        font-weight: 600;
       }
 
-      .inventory-hotbar__slots{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 0.35rem;
+      &--active {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
       }
     }
   }
-  
+}

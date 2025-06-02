@@ -1,0 +1,84 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--slot-size));
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  justify-content: center;
+}
+
+// _inventory-slot.scss
+.inventory-slot {
+  @include slot-base;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    border-color: var(--color-border-active);
+    background: var(--color-bg-tertiary);
+  }
+
+  &--occupied {
+    background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-bg-tertiary));
+  }
+
+  &--dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+
+  &--drop-target {
+    border-color: var(--color-success);
+    background: rgba(16, 185, 129, 0.1);
+  }
+
+  &--invalid-drop {
+    border-color: var(--color-danger);
+    background: rgba(239, 68, 68, 0.1);
+  }
+
+  &__count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1px 4px;
+    border-radius: var(--radius-sm);
+    min-width: 16px;
+    text-align: center;
+  }
+
+  &__durability {
+    position: absolute;
+    bottom: 2px;
+    left: 2px;
+    right: 2px;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-sm);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      background: linear-gradient(to right, var(--color-danger), var(--color-warning), var(--color-success));
+      border-radius: var(--radius-sm);
+      width: var(--durability-percentage, 100%);
+      transition: width var(--transition-normal);
+    }
+  }
+
+  img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+}

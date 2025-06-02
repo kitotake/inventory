@@ -1,411 +1,44 @@
 @use '../../variables' as *;
 @use '../../mixins' as *;
 
-// =============================================================================
-// ANIMATIONS GLOBALES
-// =============================================================================
 
-// Animation de pulsation pour les éléments importants
-@keyframes glow {
-    0%, 100% {
-      box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(52, 152, 219, 0.8);
-    }
+.inventory-app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-bg-overlay);
+  z-index: 9999;
+  @include flex-center;
+}
+
+// Animations
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
   }
-  
-  .glow-effect {
-    animation: glow 2s ease-in-out infinite;
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
-  
-  // Animation de shake pour les erreurs
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
-  }
-  
-  .shake-effect {
-    animation: shake 0.5s ease-in-out;
-  }
-  
-  // Animation de bounce pour les succès
-  @keyframes bounce {
-    0%, 20%, 60%, 100% {
-      transform: translateY(0);
-    }
-    40% {
-      transform: translateY(-10px);
-    }
-    80% {
-      transform: translateY(-5px);
-    }
-  }
-  
-  .bounce-effect {
-    animation: bounce 1s ease;
-  }
-  
-  // =============================================================================
-  // UTILITAIRES DE LAYOUT
-  // =============================================================================
-  
-  // Classes utilitaires pour les espacements
-  .mt-xs { margin-top: $spacing-xs; }
-  .mt-sm { margin-top: $spacing-sm; }
-  .mt-md { margin-top: $spacing-md; }
-  .mt-lg { margin-top: $spacing-lg; }
-  .mt-xl { margin-top: $spacing-xl; }
-  
-  .mb-xs { margin-bottom: $spacing-xs; }
-  .mb-sm { margin-bottom: $spacing-sm; }
-  .mb-md { margin-bottom: $spacing-md; }
-  .mb-lg { margin-bottom: $spacing-lg; }
-  .mb-xl { margin-bottom: $spacing-xl; }
-  
-  .ml-xs { margin-left: $spacing-xs; }
-  .ml-sm { margin-left: $spacing-sm; }
-  .ml-md { margin-left: $spacing-md; }
-  .ml-lg { margin-left: $spacing-lg; }
-  .ml-xl { margin-left: $spacing-xl; }
-  
-  .mr-xs { margin-right: $spacing-xs; }
-  .mr-sm { margin-right: $spacing-sm; }
-  .mr-md { margin-right: $spacing-md; }
-  .mr-lg { margin-right: $spacing-lg; }
-  .mr-xl { margin-right: $spacing-xl; }
-  
-  .pt-xs { padding-top: $spacing-xs; }
-  .pt-sm { padding-top: $spacing-sm; }
-  .pt-md { padding-top: $spacing-md; }
-  .pt-lg { padding-top: $spacing-lg; }
-  .pt-xl { padding-top: $spacing-xl; }
-  
-  .pb-xs { padding-bottom: $spacing-xs; }
-  .pb-sm { padding-bottom: $spacing-sm; }
-  .pb-md { padding-bottom: $spacing-md; }
-  .pb-lg { padding-bottom: $spacing-lg; }
-  .pb-xl { padding-bottom: $spacing-xl; }
-  
-  .pl-xs { padding-left: $spacing-xs; }
-  .pl-sm { padding-left: $spacing-sm; }
-  .pl-md { padding-left: $spacing-md; }
-  .pl-lg { padding-left: $spacing-lg; }
-  .pl-xl { padding-left: $spacing-xl; }
-  
-  .pr-xs { padding-right: $spacing-xs; }
-  .pr-sm { padding-right: $spacing-sm; }
-  .pr-md { padding-right: $spacing-md; }
-  .pr-lg { padding-right: $spacing-lg; }
-  .pr-xl { padding-right: $spacing-xl; }
-  
-  // Classes utilitaires pour le texte
-  .text-xs { font-size: $font-size-xs; }
-  .text-sm { font-size: $font-size-sm; }
-  .text-base { font-size: $font-size-base; }
-  .text-lg { font-size: $font-size-lg; }
-  .text-xl { font-size: $font-size-xl; }
-  .text-2xl { font-size: $font-size-2xl; }
-  
-  .font-light { font-weight: $font-weight-light; }
-  .font-normal { font-weight: $font-weight-normal; }
-  .font-medium { font-weight: $font-weight-medium; }
-  .font-bold { font-weight: $font-weight-bold; }
-  
-  .text-center { text-align: center; }
-  .text-left { text-align: left; }
-  .text-right { text-align: right; }
-  
-  // Classes utilitaires pour les couleurs
-  .text-white { color: $white; }
-  .text-gray { color: $gray; }
-  .text-light-gray { color: $light-gray; }
-  .text-dark-gray { color: $dark-gray; }
-  .text-primary { color: $primary-color; }
-  .text-secondary { color: $secondary-color; }
-  .text-accent { color: $accent-color; }
-  .text-success { color: $success-color; }
-  .text-warning { color: $warning-color; }
-  .text-danger { color: $danger-color; }
-  .text-info { color: $info-color; }
-  
-  // Classes utilitaires pour les backgrounds
-  .bg-primary { background-color: $primary-color; }
-  .bg-secondary { background-color: $secondary-color; }
-  .bg-accent { background-color: $accent-color; }
-  .bg-success { background-color: $success-color; }
-  .bg-warning { background-color: $warning-color; }
-  .bg-danger { background-color: $danger-color; }
-  .bg-info { background-color: $info-color; }
-  
-  // Classes utilitaires pour la flexbox
-  .flex { display: flex; }
-  .flex-col { display: flex; flex-direction: column; }
-  .flex-center { @include flex-center; }
-  .flex-between { @include flex-between; }
-  .items-center { align-items: center; }
-  .items-start { align-items: flex-start; }
-  .items-end { align-items: flex-end; }
-  .justify-center { justify-content: center; }
-  .justify-start { justify-content: flex-start; }
-  .justify-end { justify-content: flex-end; }
-  .justify-between { justify-content: space-between; }
-  
-  .flex-wrap { flex-wrap: wrap; }
-  .flex-nowrap { flex-wrap: nowrap; }
-  .flex-1 { flex: 1; }
-  .flex-auto { flex: auto; }
-  .flex-none { flex: none; }
-  
-  // Classes utilitaires pour les positions
-  .relative { position: relative; }
-  .absolute { position: absolute; }
-  .fixed { position: fixed; }
-  .sticky { position: sticky; }
-  
-  .top-0 { top: 0; }
-  .right-0 { right: 0; }
-  .bottom-0 { bottom: 0; }
-  .left-0 { left: 0; }
-  
-  // Classes utilitaires pour l'overflow
-  .overflow-hidden { overflow: hidden; }
-  .overflow-auto { overflow: auto; }
-  .overflow-scroll { overflow: scroll; }
-  .overflow-x-hidden { overflow-x: hidden; }
-  .overflow-y-hidden { overflow-y: hidden; }
-  .overflow-x-auto { overflow-x: auto; }
-  .overflow-y-auto { overflow-y: auto; }
-  
-  // Classes utilitaires pour la visibilité
-  .visible { visibility: visible; }
-  .invisible { visibility: hidden; }
-  .opacity-0 { opacity: 0; }
-  .opacity-25 { opacity: 0.25; }
-  .opacity-50 { opacity: 0.5; }
-  .opacity-75 { opacity: 0.75; }
-  .opacity-100 { opacity: 1; }
-  
-  // Classes utilitaires pour les curseurs
-  .cursor-pointer { cursor: pointer; }
-  .cursor-default { cursor: default; }
-  .cursor-not-allowed { cursor: not-allowed; }
-  .cursor-grab { cursor: grab; }
-  .cursor-grabbing { cursor: grabbing; }
-  
-  // =============================================================================
-  // RESPONSIVE DESIGN
-  // =============================================================================
-  
-  // Ajustements pour mobile
-  @include mobile {
-    .inventory-grid {
-      grid-template-columns: repeat(auto-fill, 50px);
-      gap: 2px;
-      padding: $spacing-sm;
-    }
-    
-    .inventory-slot {
-      width: 50px;
-      height: 50px;
-    }
-    
-    .inventory-hotbar {
-      bottom: $spacing-sm;
-      .hotbar-slot::before {
-        display: none; // Masquer les numéros de touches sur mobile
-      }
-    }
-    
-    .left-inventory,
-    .right-inventory {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-    }
-    
-    .useful-controls {
-      top: $spacing-sm;
-      right: $spacing-sm;
-      
-      .control-panel {
-        min-width: 150px;
-        padding: $spacing-sm;
-      }
-    }
-    
-    .slot-tooltip {
-      max-width: 200px;
-      font-size: $font-size-xs;
-    }
-  }
-  
-  // Ajustements pour tablette
-  @include tablet {
-    .inventory-grid {
-      grid-template-columns: repeat(auto-fill, 55px);
-    }
-    
-    .inventory-slot {
-      width: 55px;
-      height: 55px;
-    }
-    
-    .left-inventory,
-    .right-inventory {
-      width: 350px;
-      height: 500px;
-    }
-  }
-  
-  // =============================================================================
-  // THÈMES ALTERNATIFS
-  // =============================================================================
-  
-  // Thème sombre alternatif
-  .theme-dark {
-    --inventory-bg: rgba(10, 15, 25, 0.98);
-    --inventory-border: rgba(255, 255, 255, 0.05);
-    --slot-bg: rgba(20, 30, 45, 0.9);
-    --slot-border: rgba(255, 255, 255, 0.08);
-    
-    .inventory-grid {
-      background: var(--inventory-bg);
-      border-color: var(--inventory-border);
-    }
-    
-    .inventory-slot {
-      background: var(--slot-bg);
-      border-color: var(--slot-border);
-    }
-  }
-  
-  // Thème clair (pour contraste)
-  .theme-light {
-    --inventory-bg: rgba(240, 245, 250, 0.95);
-    --inventory-border: rgba(0, 0, 0, 0.1);
-    --slot-bg: rgba(255, 255, 255, 0.8);
-    --slot-border: rgba(0, 0, 0, 0.15);
-    
-    .inventory-grid {
-      background: var(--inventory-bg);
-      border-color: var(--inventory-border);
-    }
-    
-    .inventory-slot {
-      background: var(--slot-bg);
-      border-color: var(--slot-border);
-      color: $darker-gray;
-    }
-  }
-  
-  // =============================================================================
-  // PRINT STYLES (pour debugging)
-  // =============================================================================
-  
-  @media print {
-    .inventory-hotbar,
-    .useful-controls,
-    .item-notifications,
-    .keypress-indicator {
-      display: none;
-    }
-    
-    .inventory-grid,
-    .inventory-slot {
-      background: white;
-      border: 1px solid black;
-      box-shadow: none;
-    }
-  }
-  
-  // =============================================================================
-  // ÉTATS DE CHARGEMENT
-  // =============================================================================
-  
-  .loading-spinner {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top-color: $accent-color;
-    animation: spin 1s ease-in-out infinite;
-  }
-  
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-  
-  .loading-skeleton {
-    background: linear-gradient(90deg, 
-      rgba(255, 255, 255, 0.1) 25%, 
-      rgba(255, 255, 255, 0.2) 50%, 
-      rgba(255, 255, 255, 0.1) 75%
-    );
-    background-size: 200% 100%;
-    animation: shimmer 1.5s infinite;
-  }
-  
-  @keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-  }
-  
-  // =============================================================================
-  // ACCESSIBILITÉ
-  // =============================================================================
-  
-  // Focus visible pour la navigation au clavier
-  .inventory-slot:focus,
-  .control-button:focus,
-  .menu-button:focus {
-    outline: 2px solid $accent-color;
-    outline-offset: 2px;
-  }
-  
-  // Réduction du mouvement pour les utilisateurs sensibles
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-  
-  // Contraste élevé
-  @media (prefers-contrast: high) {
-    .inventory-slot {
-      border-width: 2px;
-    }
-    
-    .inventory-border,
-    .slot-border {
-      opacity: 1;
-    }
-  }
-  
-  // =============================================================================
-  // DEBUGGING (à retirer en production)
-  // =============================================================================
-  
-  .debug {
-    .inventory-slot {
-      position: relative;
-      
-      &::after {
-        content: attr(data-index);
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        font-size: 8px;
-        color: red;
-        background: rgba(0, 0, 0, 0.7);
-        padding: 1px 2px;
-        border-radius: 2px;
-      }
-    }
-  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+// Classes utilitaires
+.pulse { animation: pulse 1s infinite; }
+.shake { animation: shake 0.5s; }
+.hidden { display: none !important; }
+.invisible { opacity: 0 !important; }

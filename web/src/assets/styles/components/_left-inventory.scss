@@ -2,46 +2,7 @@
 @use '../mixins' as *;
 
 .left-inventory {
-    width: 400px;
-    height: 600px;
-    position: relative;
-    
-    .inventory-header {
-      @include flex-between;
-      padding: $spacing-md;
-      background: rgba(20, 25, 35, 0.9);
-      border-radius: $border-radius-md $border-radius-md 0 0;
-      border-bottom: 1px solid $inventory-border;
-      
-      h2 {
-        font-size: $font-size-xl;
-        font-weight: $font-weight-medium;
-        color: $white;
-      }
-      
-      .close-button {
-        color: $gray;
-        font-size: $font-size-lg;
-        @include transition(color);
-        
-        &:hover {
-          color: $danger-color;
-        }
-      }
-    }
-    
-    .inventory-body {
-      height: calc(100% - 120px);
-      overflow-y: auto;
-      padding: $spacing-md;
-    }
-    
-    .inventory-footer {
-      height: 60px;
-      @include flex-between;
-      padding: $spacing-md;
-      background: rgba(20, 25, 35, 0.9);
-      border-radius: 0 0 $border-radius-md $border-radius-md;
-      border-top: 1px solid $inventory-border;
-    }
+  .inventory-panel__header {
+    background: linear-gradient(135deg, var(--color-primary), #1e40af);
   }
+}
